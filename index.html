@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHYTONS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="welcomeScreen" id="welcomeScreen">
+        <h1 class="logo">PHYTONS</h1>
+        <input
+          type="text"
+          class="input"
+          id="inputName"
+          placeholder="Input name"
+        />
+        <button class="btn" id="btnPlay">PLAY</button>
+      </div>
+      <div class="instruction" id="instructionModal">
+        <h2>Instruction</h2>
+        <ol id="instructions">
+          <li>Enter name</li>
+          <li>Click Play Button to start</li>
+          <li>Move the python with ASWD key or arrow key</li>
+          <li>Eat as much as possible</li>
+          <li>Don't meet your own tail!</li>
+        </ol>
+        <button class="btn close" id="btnClose">Understand</button>
+      </div>
+
+      <div class="screen" id="gameScreen">
+        <header>
+          <div class="score">
+            <h3>Score</h3>
+            <span>6</span>
+          </div>
+          <h1 class="logo">PHYTONS</h1>
+          <div class="score">
+            <h3>Time</h3>
+            <span>0:00:00</span>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
