@@ -30,8 +30,8 @@
         <button class="btn close" id="btnClose">Understand</button>
       </div>
 
-      <div class="screen" id="gameScreen">
-        <header>
+      <div class="gameScreen" id="gameScreen">
+        <header class="headGame">
           <div class="score">
             <h3>Score</h3>
             <span>6</span>
@@ -42,6 +42,49 @@
             <span>0:00:00</span>
           </div>
         </header>
+
+        <div class="boardContainer">
+          <canvas id="gameCanvas" width="960" height="600"></canvas>
+        </div>
+
+        <div class="controlArea">
+          <div id="normalControl" class="active">
+            <button id="btnTriggerRewind" class="btn">Rewind</button>
+          </div>
+
+          <div id="rewindControl" class="hidden">
+            <div class="sliderContainer">
+              <label for="rewindSlider">Timeline (Seconds Ago)</label>
+              <div class="sliderWrapper">
+                <span>5s</span>
+                <input
+                  type="range"
+                  id="rewindSlider"
+                  min="0"
+                  max="5"
+                  step="1"
+                  value="5"
+                />
+                <span>Now</span>
+              </div>
+            </div>
+
+            <div class="rewindAction">
+              <button id="btnCancelRewind" class="btnSecondary">Cancel</button>
+              <button id="btnConfirmRewind" class="btnPrimary">
+                Resume Here
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="gameOverModal">
+        <h1>GAME OVER!</h1>
+        <h3>Score: <span id="nameGO">0</span></h3>
+        <h3>Score: <span id="scoreGO">0</span></h3>
+        <h3>High Score: <span id="highScoreGO">0</span></h3>
+        <button class="btn" id="btnPlayAgain">Play Again</button>
       </div>
     </div>
 

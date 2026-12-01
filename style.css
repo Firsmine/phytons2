@@ -8,10 +8,15 @@ body {
   max-width: 100%;
   height: 100vh;
   overflow: hidden;
-  background-color: #191945;
   color: #6dadee;
+  background: black;
+  display: grid;
+  place-items: center;
 }
 .container {
+  background-color: #191945;
+  width: 1024px;
+  max-height: 1024px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -62,20 +67,128 @@ li {
   height: 2rem;
   font-size: 1rem;
   font-weight: 600;
-  background-color: #5589bd;
+  background-color: #0069d9;
   color: white;
   border: none;
   border-radius: 5px;
   margin: 1rem 0;
 }
+.btn:hover {
+  background-color: #5d96d4;
+}
 .btn:disabled {
   opacity: 50%;
+  cursor: not-allowed;
 }
 
-.screen {
+.gameScreen {
   display: none;
+  flex-direction: column;
+  width: 1024px;
+  justify-content: center;
+  top: 0;
+}
+.headGame {
+  display: flex;
   width: 100%;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+.score {
+  padding: 2rem;
+}
+
+.modal {
+  display: none;
+  flex-direction: column;
+  width: 100vw;
   height: 100vh;
   justify-content: center;
   align-items: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  gap: 1rem;
+  position: absolute;
+}
+
+.boardContainer {
+  width: 100%;
+  background: #191945;
+  border: 4px solid #1e293b;
+  border-radius: 8px;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 600;
+  image-rendering: pixelated;
+}
+
+.controlArea {
+  margin-top: 1.5rem;
+  width: 100%;
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#normalControl,
+#rewindControl {
+  display: none;
+  width: 100%;
+}
+#normalControl.active,
+#rewindControl.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#btnTriggerRewind {
+  width: auto;
+  min-width: 200px;
+  padding: 0.5rem 2rem;
+  border-radius: 50px;
+  background: #f59e0b;
+}
+#btnTriggerRewind:hover {
+  background: #d97706;
+}
+
+.sliderContainer {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+.sliderContainer label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #5d96d4;
+  font-size: 0.9rem;
+}
+.sliderWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #ddd;
+  font-size: 0.8rem;
+}
+input[type="range"] {
+  flex-grow: 1;
+  cursor: pointer;
+  accent-color: #5d96d4;
+}
+.rewindAction {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.rewindAction button {
+  width: auto;
+  min-width: 120px;
+  padding: 0.6rem 1rem;
+  border-radius: 50px;
 }
